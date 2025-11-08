@@ -17,12 +17,13 @@
           config.cudaSupport = true;
         };
 
-        devShells.default = pkgs.mkShellNoCC {
+        devShells.default = pkgs.mkShell {
           packages = with pkgs; [
             uv
             python313
             python313Packages.numpy
             python313Packages.torchWithCuda
+            cudatoolkit
           ];
         };
       };
